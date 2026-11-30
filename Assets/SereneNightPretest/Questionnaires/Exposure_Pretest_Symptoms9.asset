@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ec13901d0b62ef4a83c0e01625355a4, type: 3}
+  m_Name: Exposure_Pretest_Symptoms9
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionnaireContent
+  showEvaluationNoticeAfterQuestionTwo: 0
+  questionnaireQuestions:
+  - instructionBefore: "\u8bf7\u6839\u636e\u60a8\u76ee\u524d\u7684\u5b9e\u9645\u8eab\u4f53\u611f\u53d7\uff0c\u5224\u65ad\u4ee5\u4e0b\u6bcf\u79cd\u75c7\u72b6\u7684\u4e25\u91cd\u7a0b\u5ea6\uff0c\u5e76\u9009\u62e9\u6700\u7b26\u5408\u60a8\u5f53\u524d\u60c5\u51b5\u7684\u9009\u9879\u3002"
+    question: "\u4e00\u822c\u4e0d\u9002"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u75b2\u52b3"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5934\u75db"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u773c\u75b2\u52b3"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u805a\u7126\u56f0\u96be"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5934\u90e8\u80c0\u6ee1\u611f"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u89c6\u7269\u6a21\u7cca"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u95ed\u773c\u65f6\u7729\u6655"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u65cb\u8f6c\u6027\u7729\u6655"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0

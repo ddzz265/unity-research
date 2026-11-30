@@ -49,7 +49,7 @@ public static class ExperimentSceneSetup
         view.showOnStart=false;
         view.questionnaires=AssetDatabase.FindAssets("t:QuestionnaireContent",new[]{AssetsRoot+"/Questionnaires"})
             .Select(g=>AssetDatabase.LoadAssetAtPath<QuestionnaireContent>(AssetDatabase.GUIDToAssetPath(g)))
-            .OrderBy(q=>q.name=="Likert7"?0:1).ToArray();
+            .OrderBy(q=>q.name=="Mindfulness_Posttest65"?0:q.name=="Likert7"?1:2).ToArray();
         view.selectedQuestionnaire=0;
         view.font=AssetDatabase.LoadAssetAtPath<Font>(AssetsRoot+"/Fonts/NotoSansCJKsc-Regular.otf");
         controller.group=ExperimentGroup.A;controller.startOnPlay=true;

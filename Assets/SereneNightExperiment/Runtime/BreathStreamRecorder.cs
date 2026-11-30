@@ -9,7 +9,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 
-// Plain .NET worker: no Unity calls, sensor simulation, or breathing-phase inference.
+// Plain .NET worker: raw recording and confirmed rise detection; no Unity APIs.
 // UDP is for a trusted experiment LAN. Native belt acquisition is supplied by the PC adapter.
 public sealed class BreathStreamRecorder : IDisposable
 {
@@ -33,6 +33,36 @@ public sealed class BreathStreamRecorder : IDisposable
     volatile bool stopping;
     volatile string status="waiting_for_belt",error;
     Context context;
+    readonly BreathInhaleDetector detector=new BreathInhaleDetector();
+    readonly ConcurrentQueue<double> inhalations=new ConcurrentQueue<double>();
+    public string DetectorStatus=>detector.Status;
+    public bool TryTakeInhalation(out double at)=>inhalations.TryDequeue(out at);
+    sealed class EventNotice {public long id;public string name;public double at,sent=-100;}
+    readonly Dictionary<long,EventNotice> pendingEvents=new Dictionary<long,EventNotice>();
+    long eventSequence,eventQueueDropped;
+    public void RecordEvent(string name)
+    {
+        if(!Identifier(name,96))throw new ArgumentException("Event name must be an ASCII identifier",nameof(name));
+        double at=Now;
+        Enqueue(new Row{kind="event",state=name,received=at,context=Snapshot()});
+        QueueEvent(name,at);
+    }
+    void QueueEvent(string name,double at)
+    {
+        lock(gate) {
+            if(pendingEvents.Count>=4096) {eventQueueDropped++;return;}
+            long id=++eventSequence;
+            pendingEvents[id]=new EventNotice{id=id,name=name,at=at};
+        }
+    }
+    void SendPendingEvents()
+    {
+        if(peer==null || socket==null)return;
+        lock(gate)foreach(var e in pendingEvents.Values)if(Now-e.sent>=.25) {
+            try {Send("EVENT|1|"+session+"|"+bridge+"|"+e.id+"|"+N(e.at)+"|"+e.name,peer);}catch(SocketException){}
+            e.sent=Now;
+        }
+    }
     public string Status=>status;
     public string Error=>error;
     public string SessionId=>session;
@@ -64,7 +94,7 @@ public sealed class BreathStreamRecorder : IDisposable
             breath=Open(RespirationPath);
             sync=Open(prefix+"_clock_sync.csv");
             breath.WriteLine("# schema=1;session_id="+session+";app_seconds=estimated_PC_sample_time_on_Unity_app_clock;context=latest_Unity_frame_at_receive");
-            breath.WriteLine("kind,status,receive_app_seconds,app_seconds,source_pc_seconds,device_seconds,time_basis,value,unit,bridge_id,sequence,sequence_state,sequence_gap_observed,sync_valid,clock_offset_seconds,rtt_seconds,context_frame_at_receive,group_at_receive,phase_at_receive,question_at_receive,transition_app_seconds,app_active,queue_dropped_rows");
+            breath.WriteLine("kind,status,receive_app_seconds,app_seconds,source_pc_seconds,device_seconds,time_basis,value,unit,bridge_id,sequence,sequence_state,sequence_gap_observed,sync_valid,clock_offset_seconds,rtt_seconds,context_frame_at_receive,group_at_receive,phase_at_receive,question_at_receive,transition_app_seconds,app_active,queue_dropped_rows,event_onset_app_seconds,event_confirmed_app_seconds");
             sync.WriteLine("# schema=1;session_id="+session+";offset_maps_PC_monotonic_to_Unity_app_clock");
             sync.WriteLine("receive_app_seconds,bridge_id,sequence,pc_t1,quest_t2,quest_t3,pc_t4,offset_seconds,rtt_seconds");
             breath.Flush();sync.Flush();WriteManifest(false);
@@ -121,6 +151,7 @@ public sealed class BreathStreamRecorder : IDisposable
                     if(e.SocketErrorCode!=SocketError.TimedOut && e.SocketErrorCode!=SocketError.WouldBlock &&
                        e.SocketErrorCode!=SocketError.ConnectionReset && e.SocketErrorCode!=SocketError.ConnectionRefused)throw;
                 }
+                SendPendingEvents();
                 CheckStatus();
             }
         } catch(ObjectDisposedException) {if(!stopping){error="UDP socket closed unexpectedly";SetStatus("network_error");}}
@@ -133,12 +164,18 @@ public sealed class BreathStreamRecorder : IDisposable
         if(p[0]=="HELLO" && p.Length==3 && Identifier(p[2],64)) {
             if(peer!=null && (!peer.Equals(sender) || bridge!=p[2]) && received-peerSeen<=3)return false;
             if(peer==null || !peer.Equals(sender) || bridge!=p[2]) {
-                peer=sender;bridge=p[2];clocks.Clear();lastSync=-1;sequence=-1;pingSequence=-1;lastSample=-1;
-                Enqueue(new Row{kind="state",state="bridge_connected",received=received,bridge=bridge,context=Snapshot()});
+                peer=sender;bridge=p[2];detector.Reset();clocks.Clear();lastSync=-1;sequence=-1;pingSequence=-1;lastSample=-1;
+                var connectedContext=Snapshot();
+                QueueEvent("phase_at_connection_"+connectedContext.phase,received);
+                QueueEvent("group_at_connection_"+connectedContext.group,received);
+                Enqueue(new Row{kind="state",state="bridge_connected",received=received,bridge=bridge,context=connectedContext});
             }
             peerSeen=received;Send("WELCOME|1|"+session,sender);return true;
         }
         if(peer==null || !peer.Equals(sender) || p.Length<4 || p[2]!=session || p[3]!=bridge)return false;
+        if(p[0]=="EVENT_ACK" && p.Length==5 && Integer(p[4],out long ack)) {
+            lock(gate)pendingEvents.Remove(ack);return true;
+        }
         if(p[0]=="PING" && p.Length==6 && Integer(p[4],out long ping) && Number(p[5],out double t1) && t1>=0) {
             pingSequence=ping;pingT1=t1;pingT2=received;pingT3=Now;peerSeen=received;
             Send("PONG|1|"+session+"|"+bridge+"|"+ping+"|"+N(t1)+"|"+N(pingT2)+"|"+N(pingT3),sender);return true;
@@ -163,10 +200,20 @@ public sealed class BreathStreamRecorder : IDisposable
         bool mapping=recent>=3 && lastSync>=0 && received-lastSync<=SyncTimeout;
         long gap=sequence>=0 && seq>sequence?seq-sequence-1:0;
         string seqState=seq<=sequence?"out_of_order_or_duplicate":"in_order";
-        if(seq>sequence) {sequence=seq;lastSample=received;}
+        bool newSample=seq>sequence;
+        if(newSample) {sequence=seq;lastSample=received;}
         sequenceGaps+=gap;peerSeen=received;Interlocked.Increment(ref samples);
         if(mapping)Interlocked.Increment(ref mappedSamples);
         var ctx=Snapshot();
+        // Raw data is always recorded. Only ordered, clock-mapped, recent force samples can trigger.
+        double at=pcTime+best.offset;
+        if(newSample && ctx.active && mapping && p[7]=="N" && received-at>=-.1 && received-at<=.5) {
+            if(detector.Add(at,value,out double onset)) {
+                Enqueue(new Row{kind="event",state="inhale_confirmed",received=received,mapped=onset,bridge=bridge,context=ctx});
+                QueueEvent("inhale_estimated_onset",onset);QueueEvent("inhale_confirmed",received);
+                if(ctx.active) {inhalations.Enqueue(onset);while(inhalations.Count>256)inhalations.TryDequeue(out _);}
+            }
+        } else if(newSample)detector.Reset();
         Enqueue(new Row{kind="sample",state=ctx.active?"received":"app_inactive",received=received,
             bridge=bridge,sequence=seq,pcTime=pcTime,value=value,unit=p[7],hasDevice=hasDevice,deviceTime=deviceTime,
             timeBasis=p[9],mapped=mapping?pcTime+best.offset:0,mappingValid=mapping,offset=best.offset,rtt=best.rtt,
@@ -196,7 +243,8 @@ public sealed class BreathStreamRecorder : IDisposable
                                 sample&&r.hasDevice?N(r.deviceTime):"",r.timeBasis,sample?N(r.value):"",r.unit,r.bridge,sample?r.sequence.ToString(Invariant):"",
                                 r.sequenceState,sample?r.gap.ToString(Invariant):"",sample?(r.mappingValid?"1":"0"):"",sample&&r.mappingValid?N(r.offset):"",
                                 sample&&r.mappingValid?N(r.rtt):"",r.context.frame.ToString(Invariant),r.context.group.ToString(Invariant),r.context.phase.ToString(Invariant),
-                                r.context.question.ToString(Invariant),N(r.context.transition),r.context.active?"1":"0",Interlocked.Read(ref dropped).ToString(Invariant)));
+                                r.context.question.ToString(Invariant),N(r.context.transition),r.context.active?"1":"0",Interlocked.Read(ref dropped).ToString(Invariant),
+                                r.state=="inhale_confirmed"?N(r.mapped):"",r.state=="inhale_confirmed"?N(r.received):""));
                         }
                     }
                     if(timer.ElapsedMilliseconds>=1000) {breath.Flush();sync.Flush();timer.Restart();}
@@ -232,7 +280,10 @@ public sealed class BreathStreamRecorder : IDisposable
     }
     public void Dispose()
     {
-        if(stopping)return;stopping=true;socket?.Close();
+        if(stopping)return;
+        RecordEvent("unity_session_end");
+        try {SendPendingEvents();}catch(SocketException){}catch(ObjectDisposedException){}
+        stopping=true;socket?.Close();
         receiver?.Join(1000);
         Enqueue(new Row{kind="state",state="stopped",received=Now,bridge=bridge,context=Snapshot()});
         rows.CompleteAdding();writer?.Join(2000);

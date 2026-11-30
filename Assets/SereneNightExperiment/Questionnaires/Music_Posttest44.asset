@@ -1,0 +1,647 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ec13901d0b62ef4a83c0e01625355a4, type: 3}
+  m_Name: Music_Posttest44
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionnaireContent
+  showEvaluationNoticeAfterQuestionTwo: 1
+  evaluationNoticeAfterQuestion: 20
+  questionnaireQuestions:
+  - instructionBefore: "\u8BF7\u6839\u636E\u60A8\u6B64\u65F6\u6B64\u523B\u7684\u5B9E\u9645\u611F\u53D7\uFF0C\u8BC4\u4EF7\u4EE5\u4E0B\u60C5\u7EEA\u6216\u611F\u53D7\u7684\u7A0B\u5EA6\u3002"
+    question: "\u611F\u5174\u8DA3\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5FC3\u70E6\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u7CBE\u795E\u6D3B\u529B\u9AD8\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5FC3\u795E\u4E0D\u5B81\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u52B2\u5934\u8DB3\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5185\u759A\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u6050\u60E7\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u654C\u610F\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u70ED\u60C5\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u81EA\u8C6A\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u6613\u6012\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u8B66\u89C9\u6027\u9AD8\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5BB3\u7F9E\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5907\u53D7\u9F13\u821E\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u7D27\u5F20\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u610F\u5FD7\u575A\u5B9A\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u6CE8\u610F\u529B\u96C6\u4E2D\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5750\u7ACB\u4E0D\u5B89\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u6709\u6D3B\u529B\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5BB3\u6015\u7684"
+    choicesType: 1
+    choiceLabels:
+    - "1 \u51E0\u4E4E\u6CA1\u6709"
+    - "2 \u6BD4\u8F83\u5C11"
+    - "3 \u4E2D\u7B49\u7A0B\u5EA6"
+    - "4 \u6BD4\u8F83\u591A"
+    - "5 \u6781\u5176\u591A"
+    minScore: 1
+    maxScore: 5
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - question: "问卷出现时，我感觉刚才的体验被打断了。"
+    choicesType: 1
+    choiceLabels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    minScore: 1
+    maxScore: 7
+    wholeNumber: 1
+    labelForMinScore: "1 = 完全不同意"
+    labelForMaxScore: "7 = 完全同意"
+    canSkipQuestion: 0
+  - question: "问卷出现的动画让我感到很突兀。"
+    choicesType: 1
+    choiceLabels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    minScore: 1
+    maxScore: 7
+    wholeNumber: 1
+    labelForMinScore: "1 = 完全不同意"
+    labelForMaxScore: "7 = 完全同意"
+    canSkipQuestion: 0
+  - question: "选项被选中后的视觉变化，让我感到突兀。"
+    choicesType: 1
+    choiceLabels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    minScore: 1
+    maxScore: 7
+    wholeNumber: 1
+    labelForMinScore: "1 = 完全不同意"
+    labelForMaxScore: "7 = 完全同意"
+    canSkipQuestion: 0
+  - question: "问卷出现后，我仍有身处刚才那个虚拟环境中的感觉。"
+    choicesType: 1
+    choiceLabels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    minScore: 1
+    maxScore: 7
+    wholeNumber: 1
+    labelForMinScore: "1 = 完全不同意"
+    labelForMaxScore: "7 = 完全同意"
+    canSkipQuestion: 0
+  - question: "选中选项后，我仍有身处刚才那个虚拟环境中的感觉。"
+    choicesType: 1
+    choiceLabels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    minScore: 1
+    maxScore: 7
+    wholeNumber: 1
+    labelForMinScore: "1 = 完全不同意"
+    labelForMaxScore: "7 = 完全同意"
+    canSkipQuestion: 0
+  - question: "问卷出现时产生的视觉反馈，是增强还是降低了你对该数字疗法的体验感受？"
+    choicesType: 1
+    choiceLabels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    minScore: 1
+    maxScore: 7
+    wholeNumber: 1
+    labelForMinScore: "1 = 大大降低"
+    labelForMaxScore: "7 = 大大增强"
+    canSkipQuestion: 0
+  - question: "选项选中后产生的视觉反馈，是增强还是降低了你对该数字疗法的体验感受？"
+    choicesType: 1
+    choiceLabels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    minScore: 1
+    maxScore: 7
+    wholeNumber: 1
+    labelForMinScore: "1 = 大大降低"
+    labelForMaxScore: "7 = 大大增强"
+    canSkipQuestion: 0
+  - question: "我喜欢刚才这种问卷出现方式。"
+    choicesType: 1
+    choiceLabels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    minScore: 1
+    maxScore: 7
+    wholeNumber: 1
+    labelForMinScore: "1 = 完全不同意"
+    labelForMaxScore: "7 = 完全同意"
+    canSkipQuestion: 0
+  - question: "我觉得问卷出现时的视觉变化是舒适的。"
+    choicesType: 1
+    choiceLabels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    minScore: 1
+    maxScore: 7
+    wholeNumber: 1
+    labelForMinScore: "1 = 完全不同意"
+    labelForMaxScore: "7 = 完全同意"
+    canSkipQuestion: 0
+  - instructionBefore: "\u8bf7\u6839\u636e\u60a8\u76ee\u524d\u7684\u5b9e\u9645\u8eab\u4f53\u611f\u53d7\uff0c\u5224\u65ad\u4ee5\u4e0b\u6bcf\u79cd\u75c7\u72b6\u7684\u4e25\u91cd\u7a0b\u5ea6\uff0c\u5e76\u9009\u62e9\u6700\u7b26\u5408\u60a8\u5f53\u524d\u60c5\u51b5\u7684\u9009\u9879\u3002"
+    question: "\u4e00\u822c\u4e0d\u9002"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u75b2\u52b3"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5934\u75db"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u773c\u75b2\u52b3"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u805a\u7126\u56f0\u96be"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5934\u90e8\u80c0\u6ee1\u611f"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u89c6\u7269\u6a21\u7cca"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u95ed\u773c\u65f6\u7729\u6655"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u65cb\u8f6c\u6027\u7729\u6655"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u65e0"
+    - "1 \u8f7b\u5fae"
+    - "2 \u4e2d\u7b49"
+    - "3 \u4e25\u91cd"
+    minScore: 0
+    maxScore: 3
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: "请回顾刚才从 VR 疗法体验结束、问卷出现到完成问卷的整个过程，根据您的实际感受，"
+    question: "填写问卷需要多少脑力和知觉活动？"
+    choicesType: 3
+    choiceLabels: []
+    minScore: 0
+    maxScore: 100
+    wholeNumber: 0
+    labelForMinScore: "低"
+    labelForMaxScore: "高"
+    canSkipQuestion: 0
+  - instructionBefore: ""
+    question: "任务需要多少体力活动（如操作）？"
+    choicesType: 3
+    choiceLabels: []
+    minScore: 0
+    maxScore: 100
+    wholeNumber: 0
+    labelForMinScore: "低"
+    labelForMaxScore: "高"
+    canSkipQuestion: 0
+  - instructionBefore: ""
+    question: "由于问卷出现的速率或节奏，你感到多大的时间压力？"
+    choicesType: 3
+    choiceLabels: []
+    minScore: 0
+    maxScore: 100
+    wholeNumber: 0
+    labelForMinScore: "低"
+    labelForMaxScore: "高"
+    canSkipQuestion: 0
+  - instructionBefore: ""
+    question: "为完成这些问卷，你必须在脑力和体力上付出多大努力？"
+    choicesType: 3
+    choiceLabels: []
+    minScore: 0
+    maxScore: 100
+    wholeNumber: 0
+    labelForMinScore: "低"
+    labelForMaxScore: "高"
+    canSkipQuestion: 0
+  - instructionBefore: ""
+    question: "你对自己填写问卷的表现有多满意？"
+    choicesType: 3
+    choiceLabels: []
+    minScore: 0
+    maxScore: 100
+    wholeNumber: 0
+    labelForMinScore: "好"
+    labelForMaxScore: "差"
+    canSkipQuestion: 0
+  - instructionBefore: ""
+    question: "在填写问卷时你感到的挫败感有多少？"
+    choicesType: 3
+    choiceLabels: []
+    minScore: 0
+    maxScore: 100
+    wholeNumber: 0
+    labelForMinScore: "低"
+    labelForMaxScore: "高"
+    canSkipQuestion: 0

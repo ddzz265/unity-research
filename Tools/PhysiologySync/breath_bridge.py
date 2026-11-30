@@ -47,7 +47,7 @@ def parse_sample(data, received):
 
 
 class Bridge:
-    def __init__(self, quest, port=5006, input_port=5005, output=None):
+    def __init__(self, quest, port=5006, input_port=5005, output=None, source="external_real_belt_adapter_required"):
         self.target = (socket.gethostbyname(quest), port)
         self.network = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.network.bind(("0.0.0.0", 0))
@@ -66,6 +66,7 @@ class Bridge:
         self.last_hello = self.last_ping = -math.inf
         self.invalid = self.received = self.sent = 0
         self.log = None
+        self.event_keys = set()
         try:
             folder = Path(output or "D:/Codexput/SereneNightResponses/BreathBridge")
             folder.mkdir(parents=True, exist_ok=True)
@@ -74,7 +75,7 @@ class Bridge:
             self.write_log({"kind": "bridge_start", "bridge_id": self.bridge_id,
                             "target": self.target, "utc_start": time.time(),
                             "pc_monotonic_start": time.perf_counter(),
-                            "source": "external_real_belt_adapter_required"})
+                            "source": source})
         except Exception:
             self.close()
             raise
@@ -125,6 +126,18 @@ class Bridge:
                     self.write_log({"kind": "quest_session", "session_id": self.session, "pc_seconds": t4})
                     print("Quest session:", self.session, flush=True)
                 return
+            if len(p) == 7 and p[:4] == ["EVENT", "1", self.session, self.bridge_id]:
+                event_id, app_time = int(p[4]), float(p[5])
+                if event_id < 0 or not math.isfinite(app_time) or not re.fullmatch(r"[A-Za-z0-9_.:/-]{1,96}", p[6]):
+                    return
+                key = (self.session, event_id)
+                if key not in self.event_keys:
+                    self.write_log({"kind": "unity_event", "session_id": self.session,
+                                    "event_sequence": event_id, "app_seconds": app_time,
+                                    "pc_receive_seconds": t4, "event": p[6]})
+                    self.event_keys.add(key)
+                self.send(f"EVENT_ACK|1|{self.session}|{self.bridge_id}|{event_id}")
+                return
             if len(p) != 8 or p[:4] != ["PONG", "1", self.session, self.bridge_id]:
                 return
             seq, t1, t2, t3 = int(p[4]), float(p[5]), float(p[6]), float(p[7])
@@ -158,6 +171,9 @@ class Bridge:
             self.invalid += 1
             self.write_log({"kind": "rejected_adapter_packet", "reason": str(exc), "pc_seconds": received})
             return
+        self.forward_sample(value, unit, device, pc_time, basis, received)
+
+    def forward_sample(self, value, unit, device, pc_time, basis, received):
         self.sequence += 1
         self.received += 1
         attempted = bool(self.session and received - self.last_pong < 10)

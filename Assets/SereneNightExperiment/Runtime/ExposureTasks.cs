@@ -145,7 +145,7 @@ public sealed class ExposureTasks : MonoBehaviour
             csv.AppendLine($"{group},{stage+1},{i+1},{completed[stage,i]},{times[stage,i].ToString("F3",System.Globalization.CultureInfo.InvariantCulture)},{methods[stage,i]},{outcome}");
         try {
 #if UNITY_EDITOR
-            string folder="D:/Codexput/SereneNightResponses/ExposureTasks";
+            string folder=Directory.Exists("D:/") ? "D:/Codexput/SereneNightResponses/ExposureTasks" : Path.Combine(QuestionnaireView.ResponseDirectory,"ExposureTasks");
 #else
             string folder=Path.Combine(Application.persistentDataPath,"ExposureTasks");
 #endif

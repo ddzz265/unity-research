@@ -1,112 +1,72 @@
-# Quest Pro 眼动与呼吸同步记录
+# SereneNight_Test：Vernier USB 呼吸采集
 
-工程：`D:\unityprogramme\SereneNight_Test`。方案：真实呼吸带 → 电脑厂商适配程序 → 局域网 UDP → Quest Pro。Quest Pro 眼动仍使用原来的 OpenXR 合并视线。
+目标工程：`D:\unityprogramme\SereneNight_Test`，Unity 6000.5.10f1。
 
-## 现在完成什么、还缺什么
+## 如何开始
 
-已实现电脑中转、头显接收、软件校时、两路记录关联、状态与异常记录、电脑原始数据备份及离线配对工具。三个实验场景、A–F 组均沿用现有眼动记录器自动启动这条链路。
+1. 把 **Vernier Go Direct Respiration Belt（GDX-RB）** 用支持数据传输的 USB 线接到这台 Windows 电脑。若使用的是旧式呼吸传感器加 LabQuest 接口，此适配器不适用，需另接其 SDK。启动前关闭会独占设备的 Graphical Analysis。
+2. 戴好呼吸带，按厂家说明调整松紧。双击本交付文件夹里的 `启动呼吸采集.cmd`。显示 `USB GDX-RB` 和 `RAW CSV` 才表示真实设备已连接；若显示 `Found: none`，请检查型号、供电、USB 数据线与其他采集软件是否占用。
+3. 打开上面的 Unity 工程，选择原有实验场景及实验组，点击 Play。无需给呼吸球挂脚本。控制器会自动创建独立的 **Breathing Acquisition** 子对象，监听 UDP 5006。
+4. 自然呼吸，完成初始校准。正常情况下先需约 3 次时钟交换，再累计 10 秒变化中的呼吸数据；Inspector 中 `inhaleStatus=ready` 才可检测。`flat_signal` 表示校准幅度不足；`calibrating` 表示等待或重新校准。建议先做短试运行再正式开始实验。
+5. D/E/F 组在体验自然结束后，等待下一次有效吸气起点，再触发原有 3 秒展开动画。A/B/C 组继续采集，但不由呼吸触发。动画速度与展开逻辑沿用原项目。
+6. 完成最终问卷后停止 Play，再在采集窗口按 Ctrl+C。**电脑采集从启动采集程序持续到 Ctrl+C；Unity 记录从控制器初始化持续到退出 Play/应用或控制器销毁**，不会在问卷出现或提交时提前停止。
 
-**尚未适配任何具体呼吸带。** 用户目前没有呼吸带，无法验证设备连接、采样率、真实幅值、单位、设备延迟及实际同步精度。后续必须确认型号及其原始呼吸波形接口，再实现厂商适配程序。心率胸带、心率数值和 RR 心搏间期不能自动当作真实呼吸波形。本次没有生成模拟呼吸数据的产品功能。
+电脑运行 Unity Editor / Windows 程序时无需改地址。若以后改用独立 Quest APK，USB 呼吸带仍接电脑，需重新构建 APK，并在 PowerShell 启动：
 
-没有呼吸信号时，呼吸文件只有状态行，不会写入虚构的样本或以零值代替缺失。眼动可以独立继续记录。没有头显时，电脑程序仍可保留接收到的真实呼吸样本，但不能宣称已经与眼动同步。
+```powershell
+& 'E:\anaconda3\python.exe' -B 'D:\unityprogramme\SereneNight_Test\Tools\PhysiologySync\vernier_usb.py' --target <头显实际局域网IPv4>
+```
 
-## 使用方法
+尖括号是占位符。电脑与头显需处于可互通的可信局域网；使用 UDP 5006。当前未连接头显或构建 APK。
 
-1. 在安装对应 Android Build Support 的电脑，用修改后的工程重新构建并安装 Quest Pro APK。本机尚不能完整构建 Android APK，旧 APK 不含此功能。
-2. 电脑与 Quest Pro 接入同一可信局域网，确认两者可以相互访问。头显会监听 UDP 5006；电脑端本地适配入口为 `127.0.0.1:5005`。不需要使用已经禁用的呼吸球。
-3. 在电脑上使用 Python 3.10 或更新版本启动：
+## 怎样得到“呼吸随时间变化”
 
-   ```powershell
-   python "D:\unityprogramme\SereneNight_Test\Tools\PhysiologySync\breath_bridge.py" --quest 192.168.1.50
-   ```
+**电脑原始波形**：`D:\Codexput\SereneNightResponses\Vernier\<标识>_vernier_raw.csv`。
 
-   将示例 IP 换成头显的局域网 IPv4 地址。这个示例地址不是已经检测到的设备地址。Python 仅使用标准库，不需要安装额外包。
-4. 启动头显中的实验，允许眼动权限，并开启头显眼动追踪。电脑程序会显示 `Quest session: ...`。这只表示软件握手成功，不表示呼吸带已连接或眼动有效。
-5. 呼吸带的厂商适配程序向电脑本机 UDP 5005 发送真实数据。当前没有此设备适配，直接运行中转程序会等待数据，不会生成呼吸波形。
-6. 记录完成后正常退出头显应用；电脑中转程序按 Ctrl+C 正常停止。不要依靠强制终止来保存最后一秒的缓冲数据。
+- `force_N` 是真实 Force 通道，单位 N；反映胸廓呼吸努力，不能解释为肺容量、气流量或血氧。
+- `pc_receive_seconds` 是电脑收到该批数据的单调时钟时间；减去首行时间，即得到相对接收时间。
+- `utc_receive` 是 UTC 接收日期时间，用于关联外部记录，不应用其差值替代单调时钟。
+- `sample_index` 保留每个样本；`nominal_sample_seconds` 为样本索引 × 请求的 0.05 秒间隔，**只是名义采样时间，不是设备实测时钟**。USB 批量返回的样本可能具有相同接收时间，`batch_index`、`batch_size` 可用于识别批次。
+- 请求采样率为 20 Hz，SDK 拒绝该采样周期时会报错。未有硬件证明实际采样率与传输延迟。
 
-如有防火墙提示，只允许这次实验所需的本地程序及可信局域网通信。本协议用于实验局域网，未提供互联网身份认证或加密，不要把端口映射到公网。
+**Unity 同步波形与事件**：电脑 Editor / Windows 默认保存到 `D:\Codexput\SereneNightResponses\EyeTracking`。
 
-## 文件与字段
-
-头显文件保存在 `Application.persistentDataPath/EyeTracking`，编辑器预览则在 `D:\Codexput\SereneNightResponses\EyeTracking`。同一次记录共用相同的文件名前缀作为 `session_id`：
+同一会话使用相同文件前缀：
 
 | 文件 | 内容 |
 | --- | --- |
-| `<session_id>.csv` | 原有眼动 41 列；列序和含义保持不变 |
-| `<session_id>_respiration.csv` | 真实呼吸样本及状态行 |
-| `<session_id>_clock_sync.csv` | 每次校时的四个时间戳、偏移与往返时间 |
-| `<session_id>_session.json` | 文件关联、时钟定义、错误、样本计数与队列丢行统计 |
+| `<session_id>_respiration.csv` | 原始 Force 样本、接收上下文、吸气与问卷事件 |
+| `<session_id>_clock_sync.csv` | 软件校时的原始测量 |
+| `<session_id>_session.json` | 文件关联、时钟说明、接收/丢行计数与错误 |
+| `<session_id>.csv` | 原有眼动记录，眼动不可用不会阻止呼吸记录 |
 
-电脑原始样本与握手日志默认保存到 `D:\Codexput\SereneNightResponses\BreathBridge` 下的 JSONL 文件。即使头显临时不可达，电脑收到的样本仍会保存在此；程序不会把断连期间的旧数据悄悄当作实时信号重放。`udp_sent=true` 只表示 UDP 发送成功，不表示头显已经接收。
+独立头显的文件在该应用的 `Application.persistentDataPath/EyeTracking`，可使用原项目的导出方法复制到 D 盘。
 
-呼吸 CSV 的 `kind=sample` 才是样本；`kind=state` 是状态变化，没有幅值。常见状态：
+**查看曲线最直接的方法**：把任一 `*_vernier_raw.csv` 或 `*_respiration.csv` 拖到本文件夹中的 **`查看呼吸曲线.cmd`** 上。它会生成并打开本地 HTML，支持调整时间范围、鼠标查看时间/幅值；生成文件在 `D:\Codexput\SereneNightResponses\Plots`。原始 CSV 不会被覆盖，也不会上传。
 
-| 状态 | 含义 |
-| --- | --- |
-| `waiting_for_belt` | 尚未收到呼吸样本；不等同于设备已连接 |
-| `bridge_connected` | 电脑程序已握手 |
-| `receiving` | 最近 1.5 秒内收到新的序号样本；不是信号质量认证 |
-| `signal_lost` | 超过 1.5 秒没有新样本 |
-| `app_inactive` | 头显应用失去焦点或暂停 |
-| `listener_unavailable` / `network_error` | 接收端口或网络错误 |
-| `stopped` | 已请求正常结束 |
+横轴使用首个样本起的接收时间，纵轴为 Force（N）；接收间隔超过 0.5 秒时曲线断开。对于 Unity 文件，橙色竖线表示检测到的吸气起点，事件表也列出问卷动画时刻；相邻检测起点的间隔可换算检测估计的瞬时呼吸频率 `60 / 间隔秒数`，首个事件无频率值。漏检、体动和误检会影响这个估计。
 
-重要字段：
+如使用 Excel：打开电脑原始 CSV，用 `pc_receive_seconds` 减去首行的该值作为 X 轴，以 `force_N` 作 Y 轴，插入散点折线图。不要把样本行号直接当作实测秒数。
 
-- `source_pc_seconds`：电脑单调时钟上的样本时间。
-- `receive_app_seconds`：头显接收时间，映射到 Unity 应用时间。
-- `app_seconds`：经过软件校时的电脑样本时间；校时不足或过期时留空。
-- `device_seconds`：可选原始设备时间，原样保留；尚未自动映射设备时钟。
-- `time_basis=pc_receive`：只能确定电脑收到数据的时刻，仍包含呼吸带到电脑的延迟。
-- `time_basis=pc_acquisition`：设备适配程序已经把采样时刻映射到同一电脑的 `time.perf_counter()` 时钟；只能在确实实现该映射后使用。
-- `sync_valid=1`：软件时钟映射可用，**不是物理同步精度或传感器有效性的认证**。
-- `rtt_seconds`：选中校时点的网络往返时间，不是总传感器延迟，也不是已证明的误差上界。
-- `sequence_gap_observed`：发现的序号空缺；迟到数据可能补回，不应直接等同于最终丢包数。
-- `sequence_state=out_of_order_or_duplicate`：乱序或重复包；保留原记录，默认离线配对不使用它。
-- `queue_dropped_rows`：保存队列来不及处理而丢掉的行数。队列有界，不能保证任意设备采样率下均不丢行。
-- `*_at_receive`：接收时最近一个 Unity 帧的实验上下文，不是设备真实采样瞬间的上下文。需要采样时刻的阶段信息时，使用同时间轴的眼动帧配对。
+## 关键字段与边界
 
-组编号为 A=0、B=1、C=2、D=3、E=4、F=5；阶段编号沿用 `ExperimentPhase`。题号沿用程序当前索引定义。
+- `kind=sample` 是原始样本；`kind=state` 是状态；`kind=event` 是检测或实验事件。无信号时不会用零值补齐。
+- `app_seconds` 是校时后映射到 Unity 的电脑接收时间；仅 `sync_valid=1` 时有值。`receive_app_seconds` 是 Unity 收到包的时刻。`time_basis=pc_receive` 明确表示尚无硬件采样时刻映射。
+- `inhale_confirmed` 事件的 `event_onset_app_seconds` 是平滑波形低点的估计时刻，`event_confirmed_app_seconds` 是上升幅度达阈值后的确认时刻。触发发生在确认后一个可处理的 Unity 帧，存在滤波、确认、网络和帧延迟，不能承诺生理吸气起点瞬时触发。
+- `questionnaire_animation_started` 记录问卷开始时刻；`phase_*` 为实验阶段变化。记录中 group 编号 A=0 至 F=5，phase 沿用工程枚举。
+- D/E/F 只接受体验结束后、最近 1.5 秒以内的检测起点；接收延迟超过 0.5 秒的信号、未校时样本、非 N 单位、乱序重复包和暂停期间信号只记录，不触发。体验结束前的起点不会因迟到而触发，触发后不反复启动动画。
+- 校准期用 10 秒的受力范围估计幅度，范围低于 0.15 N 时继续等待；因果平滑时间常数 0.12 秒，上升/下降滞回阈值取 `max(0.08 N, 校准范围×10%)`，相邻起点至少间隔 1 秒。断连/暂停后重新校准。该经验算法需要真实胸带核对，体动、咳嗽、松紧变化可能导致误检。
+- 没有新数据超过 1.5 秒时 Unity 标记断连。电脑 5 秒无 Force 数据会报错退出，已有 CSV 保留；检查连接后重新启动会生成新文件，不掩盖中断。异常关闭可能损失最后约 1 秒尚未刷新的缓冲数据。
+- `sequence_state`、`sequence_gap_observed`、`queue_dropped_rows` 和会话 JSON 用于检查传输与保存完整性。UDP 发送成功不等于已接收；电脑原始 CSV 是独立备份。软件校时与 RTT 不等于硬件同步精度。
 
-## 呼吸带适配入口
+原有眼动配对脚本 `Tools/PhysiologySync/align_recordings.py` 可继续使用同前缀文件。眼动不可用时仍有独立呼吸 CSV；不要把无效眼动帧当作有效测量。
 
-厂商适配程序每收到一个真实呼吸样本，发送一个 UTF-8 JSON 对象到电脑本机 UDP 5005，必须明确声明 `kind=respiration`。格式模板如下，尖括号内容需要替换为真实值，模板本身不能作为数据发送：
+## 环境与验证
 
-```text
-{"kind":"respiration","value":<真实数值>,"unit":"<真实单位或raw>","device_seconds":<可选设备时间>}
-```
+复用 Vernier 官方 [godirect-py](https://github.com/VernierST/godirect-py)（本机安装 1.2.1）与项目现有 UDP 时钟协议。依赖位于 `D:\Codexput\VernierBreathingRuntime\packages`，使用已有 `E:\anaconda3\python.exe`（Python 3.13），未安装到 C 盘。首次硬件识别可参阅 [官方 GDX-RB 手册](https://www.vernier.com/manuals/gdx-rb/)；[官方 Python 通道说明](https://www.vernier.com/til/19229) 确认 Force 为通道 1。
 
-`value` 必须为有限数值，`unit` 为不超过 32 个字符的字母、数字或 `_.:/-`。`device_seconds` 可以省略。不能发送 NaN、Infinity、心率代替值，或呼吸球动画的大小。
+已完成：Unity 项目运行时代码编译；实际控制器源码配合测试替身的 A–F 状态逻辑检查；吸气检测器平直、噪声、正常周期、无效值与断连检查；实际 Python 中转与 C# 接收器的本机 UDP 联调，覆盖校时、暂停、序号空缺、重复包、CSV 落盘与 HTML 导出。人工测试数据仅在本次 `work` 目录，不是实验数据。
 
-默认在电脑收到包时打 `pc_receive` 时间戳。只有适配器确认采样时刻已转换为该电脑的 `time.perf_counter()` 时钟时，才额外提供 `pc_sample_seconds` 和 `time_basis="pc_acquisition"`。设备启动秒数、Unix 时间和 `DateTime.Now` 不能直接填入 `pc_sample_seconds`。
+当前 USB 枚举为 **0 台 Go Direct 设备**，未完成真实胸带、佩戴状态、物理同步精度或 Unity 真机画面的联测。开始正式实验前，需要接上 GDX-RB，确认曲线随自然吸气上升，并用一次短试验核对 D/E/F 的触发时机。
 
-呼吸带 SDK 的连接、校准、采样时间转换、断连和批量数据展开需要根据具体型号实现。记录模块不推断吸气/呼气，不自动调用 `NotifyInhalation`，避免擅自改变实验组行为。
-
-## 时间同步及离线配对
-
-电脑与头显约每秒进行一次四时间戳交换。头显保留最近 30 秒的校时点，选择最小往返时间对应的偏移；至少成功交换 3 次后才填写校正时间，10 秒没有新校时就停止标为同步。保存原始校时点便于后续检查或重建时钟映射。
-
-眼动 `app_seconds` 是 Unity 帧读取时刻；`input_update_seconds` 是输入设备更新时间，**不是已经确认的眼动传感器原始采样时刻**。呼吸的设备到电脑延迟、眼动到应用延迟及网络不对称仍需真机和真实设备测量。这里完成的是软件记录时间轴对齐，不能宣称硬件同步或毫秒级精度。
-
-将同前缀的四个头显文件放在电脑同一文件夹后，可生成配对表：
-
-```powershell
-python "D:\unityprogramme\SereneNight_Test\Tools\PhysiologySync\align_recordings.py" "D:\Codexput\数据\<session_id>.csv" "D:\Codexput\数据\配对结果.csv" --max-delta 0.1
-```
-
-这是路径模板，需要替换实际文件名。脚本按校正时间寻找最近的呼吸样本；眼动无效、呼吸未同步、应用暂停或超过指定配对距离时留空，不插值、不补零。默认 0.1 秒只是可调整的配对阈值，**不是同步精度承诺**。同一呼吸样本可能对应多个眼动帧，保留序号用于识别，不能把这些行当作独立的新呼吸采样。
-
-## 验证范围
-
-运行时代码的桌面、Android 非 Editor 分支及编辑器构建钩子通过源码编译检查。使用独立 .NET 接收端和实际 Python 中转程序进行了本机回环网络测试，覆盖输入格式、无设备、未校时、校时失效、数据顺序与空缺、暂停、断连恢复、端口占用、文件落盘和离线配对；详见交付包中的 `software-tests.log`。
-
-测试中的人工数值只保存在 `D:\Codexput\2026-11-09\unity-project-2-3-6\work\physiology-test`，不是实验数据。本次没有连接 Quest Pro 或真实呼吸带，没有测量头显帧时间，没有完整构建 APK。因此不能保证真机零掉帧、指定采样率无丢包或真实设备同步精度。
-
-本次保留问卷、音频、场景、动线、选项反馈和实验组切换方式；未引入原生 SDK 或第三方包。接收和保存运行于后台线程，主线程仅复制基本实验上下文字段，但后台分配和设备采样负载仍需后续真机验证。
-
-## 开源与官方参考
-
-先检查了成熟的 [LSL4Unity](https://github.com/labstreaminglayer/LSL4Unity) 与 [LSL 时间同步说明](https://labstreaminglayer.readthedocs.io/info/time_synchronization.html)。本实现参考其“保留原始时间戳与校时测量”的原则，沿用当前工程已有 UDP 技术，不是 LSL 协议，也不直接与 LabRecorder 互通。Android 构建钩子补充了局域网通信需要的 [INTERNET 权限](https://developer.android.com/develop/connectivity/network-ops/connecting)。
-
-修改前备份位于交付包中的 `Before-fix`，部署文件位于交付包中的 `Patch`。GitHub 同步状态以仓库提交记录为准。
+修改前文件保存在本交付目录 `Before`，部署源文件位于 `Patch`。

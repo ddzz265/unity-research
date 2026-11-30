@@ -26,8 +26,8 @@ public sealed class QuestEyeRecorder : MonoBehaviour
     public string WriteError=>writeError;
     public int DroppedRows=>droppedRows;
     public string SessionId=>Path.GetFileNameWithoutExtension(CsvPath);
-    public string BreathStatus=>breath?.Status??"unavailable";
-    public string BreathWriteError=>breath?.Error;
+    public string BreathStatus=>BreathingAcquisition.Instance?.Status??"unavailable";
+    public string BreathWriteError=>BreathingAcquisition.Instance?.Error;
     public event Action<Sample> SampleUpdated;
     ExperimentGroupController experiment;
     SpatialControllerRays rig;
@@ -48,7 +48,6 @@ public sealed class QuestEyeRecorder : MonoBehaviour
     }
     BlockingCollection<CsvRow> rows;
     Thread writer;
-    BreathStreamRecorder breath;
     volatile string writeError;
     int droppedRows;
     bool paused,focused=true,stopped;
@@ -68,14 +67,9 @@ public sealed class QuestEyeRecorder : MonoBehaviour
             UnityEngine.Android.Permission.RequestUserPermission(EyePermission);
 #endif
         started=Time.realtimeSinceStartupAsDouble;
-#if UNITY_EDITOR
-        string folder="D:/Codexput/SereneNightResponses/EyeTracking";
-#else
-        string folder=Path.Combine(Application.persistentDataPath,"EyeTracking");
-#endif
         try {
-            Directory.CreateDirectory(folder);
-            CsvPath=Path.Combine(folder,DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff")+"_"+Guid.NewGuid().ToString("N")+".csv");
+            CsvPath=BreathingAcquisition.Instance.SessionPrefix+".csv";
+            Directory.CreateDirectory(Path.GetDirectoryName(CsvPath));
             var output=new StreamWriter(CsvPath,false,new UTF8Encoding(true),65536);
             output.WriteLine("# schema=1;source=OpenXR_EXT_combined_eye_gaze;utc_start="+DateTime.UtcNow.ToString("O")+";app_start_seconds="+started.ToString("R",Invariant));
             output.WriteLine("app_seconds,frame,input_update_seconds,new_input,valid,status,group,phase,question,transition_frame,transition_app_seconds,panel_visible,panel_alpha,panel_width,panel_height,ui_interactable,area,panel_u,panel_v,tracking_x,tracking_y,tracking_z,tracking_qx,tracking_qy,tracking_qz,tracking_qw,world_x,world_y,world_z,world_dx,world_dy,world_dz,head_x,head_y,head_z,head_qx,head_qy,head_qz,head_qw,frame_dt,dropped_rows");
@@ -84,18 +78,8 @@ public sealed class QuestEyeRecorder : MonoBehaviour
             writer=new Thread(()=>WriteRows(output)){IsBackground=true,Name="Serene Eye CSV"};writer.Start();
             Debug.Log("Eye tracking CSV: "+CsvPath);
         } catch(Exception e) {writeError=e.Message;Debug.LogError("Eye recording unavailable: "+e.Message);}
-        if(writeError==null) {
-            try {
-                // Pair the clocks here; the UDP thread never reads Unity APIs.
-                double before=BreathStreamRecorder.MonotonicSeconds;
-                double app=Time.realtimeSinceStartupAsDouble;
-                double after=BreathStreamRecorder.MonotonicSeconds;
-                breath=new BreathStreamRecorder(CsvPath,app,(before+after)/2);
-                Debug.Log("Physiology session: "+SessionId+"; respiration UDP port: "+BreathStreamRecorder.DefaultPort);
-                if(breath.Error!=null)Debug.LogError("Respiration recording unavailable: "+breath.Error);
-            } catch(Exception e) {Debug.LogError("Respiration recording unavailable: "+e.Message);}
-        }
     }
+
     InputAction Action(string control)
     {
         var action=new InputAction("Eye "+control,InputActionType.Value,"<EyeGaze>/pose/"+control);
@@ -146,8 +130,6 @@ public sealed class QuestEyeRecorder : MonoBehaviour
         if(valid && view && view.TryGetEyePanelUV(new Ray(world,direction),out uv))area="questionnaire_bounds";
         latest=new Sample{time=Time.realtimeSinceStartupAsDouble,inputTime=inputTime,newInput=newInput,
             valid=valid,status=status,area=area,origin=valid?world:Vector3.zero,direction=valid?direction:Vector3.zero};
-        breath?.SetContext(Time.frameCount,(int)experiment.group,(int)experiment.Phase,
-            view?view.CurrentQuestionIndex:-1,experiment.TransitionedAt,!paused&&focused);
         // Snapshot Unity state on the main thread. Formatting and file I/O stay on the writer.
         var row=new CsvRow {
             sample=latest,frame=Time.frameCount,group=experiment.group,phase=experiment.Phase,
@@ -190,20 +172,12 @@ public sealed class QuestEyeRecorder : MonoBehaviour
     }
     void Vec(Vector3 v) {Add(v.x);Add(v.y);Add(v.z);}
     void Quat(Quaternion q) {Add(q.x);Add(q.y);Add(q.z);Add(q.w);}
-    void OnApplicationFocus(bool value) {focused=value;UpdateBreathContext();}
-    void OnApplicationPause(bool value) {paused=value;UpdateBreathContext();}
-    void UpdateBreathContext()
-    {
-        if(!experiment)return;
-        breath?.SetContext(Time.frameCount,(int)experiment.group,(int)experiment.Phase,
-            experiment.questionnaire?experiment.questionnaire.CurrentQuestionIndex:-1,experiment.TransitionedAt,!paused&&focused);
-    }
+    void OnApplicationFocus(bool value) {focused=value;}
+    void OnApplicationPause(bool value) {paused=value;}
     void OnDisable() {StopRecording();}
     public void StopRecording()
     {
         if(stopped)return;stopped=true;
-        breath?.Dispose();
-        if(breath?.Error!=null)Debug.LogError("Respiration recording failed: "+breath.Error);
         position?.Dispose();rotation?.Dispose();tracked?.Dispose();trackingState?.Dispose();
         rows?.CompleteAdding();
         if(writer!=null && !writer.Join(2000))Debug.LogWarning("Eye CSV is still draining; abrupt process termination may lose buffered rows.");

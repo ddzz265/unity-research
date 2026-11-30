@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using UnityEngine.XR.Interaction.Toolkit.UI;
 
 public class QuestionnaireView : MonoBehaviour
@@ -38,7 +39,9 @@ public class QuestionnaireView : MonoBehaviour
     }
     public event Action Submitted;
     int index;
-    bool submitted, showingEvaluationNotice;
+    bool submitted, showingEvaluationNotice, showingSectionNotice;
+    string completionMessage="已提交，感谢你的回答。", completionButton;
+    Action completionAction;
     readonly List<HashSet<int>> choices = new();
     float[] scores;
     bool[] answered, skipped;
@@ -86,6 +89,11 @@ public class QuestionnaireView : MonoBehaviour
     public void Prepare() { Begin(); SetExpansion(1f); SetPresentation(1f); Canvas.ForceUpdateCanvases(); Hide(); }
     public void Hide() { Application.onBeforeRender-=CenterBeforeFirstRender;if(panel)panel.gameObject.SetActive(false); }
     public void SetRenderCamera(Camera camera) {if(panel)panel.GetComponent<Canvas>().worldCamera=camera;}
+    public void ShowCompletion(string message,string buttonText,Action action)
+    {
+        completionMessage=message;completionButton=buttonText;completionAction=action;
+        submitted=true;Draw();
+    }
     // Synchronous display for experimental T0: no extra frame, fade or recenter loop.
     public bool Show(float alpha = 1f, bool unfold = false)
     {
@@ -182,6 +190,8 @@ public class QuestionnaireView : MonoBehaviour
         scores = Content.questionnaireQuestions.Select(q => q.minScore).ToArray();
         answered = new bool[scores.Length]; skipped = new bool[scores.Length];
         index = 0; submitted = false; showingEvaluationNotice = false;
+        completionMessage="已提交，感谢你的回答。";completionButton=null;completionAction=null;
+        showingSectionNotice = !string.IsNullOrEmpty(Content.questionnaireQuestions[0].instructionBefore);
         if (!panel) {
             // Mouse pointers and XR tracked pointers require separate raycasters.
             var go = new GameObject("Questionnaire Canvas", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster), typeof(TrackedDeviceGraphicRaycaster));
@@ -242,7 +252,7 @@ public class QuestionnaireView : MonoBehaviour
     }
     Button Button(string text,float x,float y,float w,float h,Action action,bool selected=false)
     {
-        bool primary=text=="下一题" || text=="提交" || text=="继续";
+        bool primary=text=="下一题" || text=="提交" || text=="继续" || text=="开始正念";
         var rt=Grid(primary?"Button/Buttons/Primary/Primary Medium Button":"Button/Buttons/Secondary/Secondary Medium Button",content,x,y,w,h);
         rt.name="Button "+text;
         foreach(Transform child in rt)child.gameObject.SetActive(false);
@@ -256,9 +266,9 @@ public class QuestionnaireView : MonoBehaviour
         var label=Label(text,12,0,w-24,h,26,rt);label.alignment=TextAnchor.MiddleCenter;
         b.onClick.AddListener(()=>action());return b;
     }
-    void Radio(string text,float x,float y,float w,Action action,bool selected,bool settling)
+    void Radio(string text,float x,float y,float w,Action action,bool selected,bool settling,bool wrapLabel)
     {
-        var rt=Grid("Radio Group/Radio Button",content,x,y,w,112);rt.name="Button "+text;
+        var rt=Grid("Radio Group/Radio Button",content,x,y,w,wrapLabel?132:112);rt.name="Button "+text;
         var toggle=rt.GetComponentInChildren<Toggle>();
         toggle.onValueChanged=new Toggle.ToggleEvent();toggle.group=null;
         var outline=(Image)toggle.targetGraphic;var dot=(Image)toggle.graphic;
@@ -271,7 +281,7 @@ public class QuestionnaireView : MonoBehaviour
         outline.gameObject.SetActive(false);
         var ring=Box("Radio ring",hit,0,0,42,42).gameObject.AddComponent<RoundedPanel>();ring.radius=22;ring.borderWidth=3;
         ring.color=Color.clear;ring.borderColor=selected && !settling?Cyan:new Color(.62f,.69f,.74f);ring.raycastTarget=false;
-        var rr=ring.rectTransform;rr.anchorMin=rr.anchorMax=rr.pivot=new Vector2(.5f,.5f);rr.anchoredPosition=new Vector2(0,-18);rr.sizeDelta=new Vector2(42,42);
+        var rr=ring.rectTransform;rr.anchorMin=rr.anchorMax=rr.pivot=new Vector2(.5f,.5f);rr.anchoredPosition=new Vector2(0,wrapLabel?-42:-18);rr.sizeDelta=new Vector2(42,42);
         dot.transform.SetParent(rr,false);dot.color=Cyan;dot.raycastTarget=false;
         dot.rectTransform.anchorMin=dot.rectTransform.anchorMax=dot.rectTransform.pivot=new Vector2(.5f,.5f);
         dot.rectTransform.anchoredPosition=Vector2.zero;dot.rectTransform.sizeDelta=new Vector2(24,24);
@@ -280,9 +290,13 @@ public class QuestionnaireView : MonoBehaviour
         toggle.graphic=settling?null:dot;
         toggle.targetGraphic=target;toggle.transition=Selectable.Transition.None;
         toggle.navigation=new Navigation{mode=Navigation.Mode.None};toggle.SetIsOnWithoutNotify(selected);
-        var number=Label(text,0,0,w,40,30,rt);
+        var number=Label(text,0,0,w,wrapLabel?84:40,wrapLabel?24:30,rt);
         number.alignment=TextAnchor.MiddleCenter;
-        number.verticalOverflow=VerticalWrapMode.Overflow;
+        if(wrapLabel) {
+            number.resizeTextForBestFit=true;
+            number.resizeTextMinSize=18;
+            number.resizeTextMaxSize=24;
+        } else number.verticalOverflow=VerticalWrapMode.Overflow;
         optionRects.Add(rt);
         if(settling)rt.anchoredPosition3D=new Vector3(x,-y-(selected?ChoiceSink:0f),selected?0f:-ChoiceSink);
         radioStates.Add(on=>{
@@ -312,14 +326,25 @@ public class QuestionnaireView : MonoBehaviour
         if(choiceSettling!=null) {StopCoroutine(choiceSettling);choiceSettling=null;}
         radioStates.Clear();optionRects.Clear();
         // Navigation survives page changes so its tint and pointer state do not restart.
-        bool showNavigation=!submitted && !showingEvaluationNotice;
+        bool showNavigation=!submitted && !showingEvaluationNotice && !showingSectionNotice;
         if(previousButton)previousButton.gameObject.SetActive(showNavigation);
         if(nextButton)nextButton.gameObject.SetActive(showNavigation);
         foreach(Transform child in content) {
             if((previousButton && child==previousButton.transform) || (nextButton && child==nextButton.transform))continue;
             child.gameObject.SetActive(false);Destroy(child.gameObject);
         }
-        if(submitted) {Label("已提交，感谢你的回答。",48,200,1004,100,38).alignment=TextAnchor.MiddleCenter;return;}
+        if(submitted) {
+            Label(completionMessage,48,200,1004,100,38).alignment=TextAnchor.MiddleCenter;
+            if(completionAction!=null)Button(completionButton,590,528,300,64,()=>completionAction());
+            return;
+        }
+        if(showingSectionNotice) {
+            Label(Content.questionnaireQuestions[index].instructionBefore,
+                90,185,920,250,34).alignment=TextAnchor.MiddleCenter;
+            if(index>0)Button("上一题",210,528,300,64,()=>{showingSectionNotice=false;index--;Draw();});
+            Button("继续",590,528,300,64,()=>{showingSectionNotice=false;Draw();});
+            return;
+        }
         if(showingEvaluationNotice) {
             Label("恭喜你完成了问卷，请结合刚刚你对问卷出现以及填写问卷的感受进行问卷评估。",
                 90,185,920,250,34).alignment=TextAnchor.MiddleCenter;
@@ -333,11 +358,18 @@ public class QuestionnaireView : MonoBehaviour
         question.resizeTextForBestFit=true;question.resizeTextMinSize=24;question.resizeTextMaxSize=34;
         if(q.choicesType==ChoicesType.Single || q.choicesType==ChoicesType.Multiple) {
             bool seven=q.choicesType==ChoicesType.Single && q.choiceLabels.SequenceEqual(Enumerable.Range(1,7).Select(n=>n.ToString()));
+            bool four=q.choicesType==ChoicesType.Single && q.choiceLabels.SequenceEqual(new[]{"0 无","1 轻微","2 中等","3 严重"});
+            bool five=q.choicesType==ChoicesType.Single && q.choiceLabels.Count==5 &&
+                q.choiceLabels.Select((label,i)=>label.StartsWith((i+1)+" ")).All(value=>value);
+            bool labeledRating=q.choicesType==ChoicesType.Single && (q.choiceLabels.Count is 3 or 4 or 7) &&
+                q.choiceLabels.Select((label,i)=>label.StartsWith(((int)q.minScore+i)+" ")).All(value=>value);
+            bool rating=seven || four || five || labeledRating;
+            bool wrapLabel=labeledRating && !four;
             float row=Mathf.Min(62,240f/Mathf.Max(1,q.choiceLabels.Count));
             for(int i=0;i<q.choiceLabels.Count;i++) {
                 int option=i;bool on=choices[index].Contains(i);
                 bool settling=useSettlingFeedback;
-                float width=seven?(1004-6*14)/7f:1004;
+                float width=rating?(1004-(q.choiceLabels.Count-1)*14)/q.choiceLabels.Count:1004;
                 Action choose=()=>{
                         bool wasSelected=choices[index].Contains(option);
                         if(wasSelected && q.choicesType==ChoicesType.Single)return;
@@ -353,7 +385,7 @@ public class QuestionnaireView : MonoBehaviour
                             choiceSettling=StartCoroutine(SettleChoice(optionRects[option]));
                         }
                     };
-                if(seven)Radio(q.choiceLabels[i],48+i*(width+14),286,width,choose,on,settling);
+                if(rating)Radio(q.choiceLabels[i],48+i*(width+14),wrapLabel?278:286,width,choose,on,settling,wrapLabel);
                 else {
                     float y=260+i*row;
                     string label=q.choiceLabels[i];
@@ -384,17 +416,24 @@ public class QuestionnaireView : MonoBehaviour
             var hit=rt.gameObject.AddComponent<Image>();hit.color=Color.clear;hit.raycastTarget=true;
             var slider=rt.gameObject.AddComponent<Slider>();
             var bg=Box("Track",rt,0,26,964,12).gameObject.AddComponent<Image>();bg.color=new Color(.49f,.62f,.53f);
-            var area=Box("Handle Area",rt,16,0,932,64);var handle=Box("Handle",area,0,0,32,64);
+            var area=Box("Handle Area",rt,16,12,932,40);var handle=Box("Handle",area,0,0,24,0);
             var image=handle.gameObject.AddComponent<RoundedPanel>();image.color=new Color(.25f,.46f,.36f);
             slider.handleRect=handle;slider.targetGraphic=image;slider.direction=Slider.Direction.LeftToRight;
             slider.minValue=q.minScore;slider.maxValue=q.maxScore;slider.wholeNumbers=q.wholeNumber;slider.SetValueWithoutNotify(scores[index]);
-            var value=Label(answered[index]?scores[index].ToString("0.##"):"请调整滑条或确认当前数值",48,395,650,48,25);
-            slider.onValueChanged.AddListener(v=>{scores[index]=v;answered[index]=true;skipped[index]=false;value.text=v.ToString("0.##");});
-            Button("确认当前数值",760,395,292,50,()=>{answered[index]=true;skipped[index]=false;value.text=scores[index].ToString("0.##");});
+            var value=Label(answered[index]?scores[index].ToString("0.##"):"请点击或拖动滑条选择数值",48,395,650,48,25);
+            Action recordValue=()=>{scores[index]=slider.value;answered[index]=true;skipped[index]=false;value.text=slider.value.ToString("0.##");if(status)status.text="已选择，可以继续。";};
+            slider.onValueChanged.AddListener(v=>recordValue());
+            var pointerDown=new EventTrigger.Entry {eventID=EventTriggerType.PointerDown};
+            pointerDown.callback.AddListener(e=>{if(e is PointerEventData pointer && pointer.button==PointerEventData.InputButton.Left)recordValue();});
+            rt.gameObject.AddComponent<EventTrigger>().triggers.Add(pointerDown);
         }
         status=Label(answered[index]?"已选择，可以继续。":"请选择后继续。",48,464,1004,36,21);
         if(!previousButton) {
-            previousButton=Button("上一题",210,528,300,64,()=>{index--;Draw();});
+            previousButton=Button("上一题",210,528,300,64,()=>{
+                if(!string.IsNullOrEmpty(Content.questionnaireQuestions[index].instructionBefore))showingSectionNotice=true;
+                else index--;
+                Draw();
+            });
             var colors=previousButton.colors;colors.fadeDuration=0;previousButton.colors=colors;
         }
         previousButton.interactable=index>0;
@@ -437,8 +476,8 @@ public class QuestionnaireView : MonoBehaviour
     void Advance()
     {
         if(index==scores.Length-1)Submit();
-        else if(index==1 && Content.showEvaluationNoticeAfterQuestionTwo) {showingEvaluationNotice=true;Draw();}
-        else {index++;Draw();}
+        else if(index+1==Mathf.Max(1,Content.evaluationNoticeAfterQuestion) && Content.showEvaluationNoticeAfterQuestionTwo) {showingEvaluationNotice=true;Draw();}
+        else {index++;showingSectionNotice=!string.IsNullOrEmpty(Content.questionnaireQuestions[index].instructionBefore);Draw();}
     }
     static string Csv(string v)=>"\""+(v??"").Replace("\"","\"\"")+"\"";
     void Submit()

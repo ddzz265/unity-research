@@ -1,0 +1,356 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ec13901d0b62ef4a83c0e01625355a4, type: 3}
+  m_Name: Exposure_Pretest_Anxiety20
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionnaireContent
+  showEvaluationNoticeAfterQuestionTwo: 0
+  questionnaireQuestions:
+  - instructionBefore: "\u8bf7\u8bc4\u4f30\u5728\u4ee5\u4e0b\u6bcf\u79cd\u573a\u666f\u4e2d\uff0c\u4f60\u4f1a\u611f\u5230\u591a\u7126\u8651\uff08\u7d27\u5f20\u3001\u4e0d\u9002\uff09"
+    question: "\u4ece\u6cf3\u6c60\u4f4e\u8df3\u677f\u8df3\u6c34"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u8e29\u7740\u77f3\u5934\u8fc7\u6cb3"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5728\u9ad8\u5c42\u5411\u4e0b\u770b\u87ba\u65cb\u697c\u68af"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u7ad9\u5728\u9760\u5728\u4e8c\u697c\u5899\u9762\u7684\u68af\u5b50\u4e0a"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5750\u5728\u5267\u9662\u9633\u53f0\u524d\u6392"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5750\u6469\u5929\u8f6e"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5f92\u6b65\u8d70\u4e0a\u9661\u5ced\u5c71\u5761"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u4e58\u5750\u98de\u673a"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u7ad9\u5728\u4e09\u697c\u655e\u5f00\u7684\u7a97\u8fb9"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u8d70\u9ad8\u901f\u516c\u8def\u4e0a\u65b9\u4eba\u884c\u5929\u6865"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5f00\u8f66\u9a76\u8fc7\u9ad8\u6865"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u7ad9\u5728 15 \u697c\u3001\u79bb\u7a97\u6237\u6709\u4e00\u70b9\u8ddd\u79bb\u7684\u4f4d\u7f6e"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u770b\u5341\u5c42\u697c\u9ad8\u811a\u624b\u67b6\u4e0a\u7684\u64e6\u7a97\u5de5\u4eba"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u8d70\u5728\u6392\u6c34\u683c\u6805\u76d6\u677f\u4e0a"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u7ad9\u5728\u5730\u94c1\u7ad9\u53f0\u8fb9\u7f18"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u722c\u6d88\u9632\u68af\u5230\u4e09\u697c\u5e73\u53f0"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u8eab\u5904\u5341\u5c42\u697c\u623f\u9876"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u5750\u7535\u68af\u5230 50 \u5c42"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u7ad9\u5728\u51f3\u5b50\u4e0a\u53bb\u591f\u9ad8\u5904\u67b6\u5b50\u4e0a\u7684\u4e1c\u897f"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0
+  - instructionBefore: 
+    question: "\u8d70\u4e0a\u767b\u8239\u8df3\u677f"
+    choicesType: 1
+    choiceLabels:
+    - "0 \u5b8c\u5168\u4e0d\u7126\u8651\uff0c\u653e\u677e"
+    - "1 \u4e00\u70b9\u70b9"
+    - "2 \u6709\u4e9b\u7126\u8651"
+    - "3 \u4e2d\u7b49"
+    - "4 \u6bd4\u8f83\u7126\u8651"
+    - "5 \u5f88\u7126\u8651"
+    - "6 \u6781\u5ea6\u7126\u8651"
+    minScore: 0
+    maxScore: 6
+    wholeNumber: 1
+    labelForMinScore: 
+    labelForMaxScore: 
+    canSkipQuestion: 0

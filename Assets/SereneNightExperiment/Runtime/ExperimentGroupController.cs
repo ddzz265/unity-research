@@ -58,6 +58,8 @@ public sealed class ExperimentGroupController : MonoBehaviour
     bool UsesInhale => runningGroup==ExperimentGroup.D || runningGroup==ExperimentGroup.E || runningGroup==ExperimentGroup.F;
 
     int pendingInhalation;
+    double waitingForInhaleSince;
+    public ExperimentGroup RunningGroup=>runningGroup;
 
     Coroutine playbackRoutine;
 
@@ -85,6 +87,7 @@ public sealed class ExperimentGroupController : MonoBehaviour
 
     {
 
+        BreathingAcquisition.Ensure(this);
         if(!GetComponent<QuestEyeRecorder>())gameObject.AddComponent<QuestEyeRecorder>();
 
         DisableOldGuidance();
@@ -93,7 +96,7 @@ public sealed class ExperimentGroupController : MonoBehaviour
 
     }
 
-    void Start() {if(startOnPlay)StartExperiment();}
+    void Start() {if(PhysioSessionControl.Active) {gameObject.AddComponent<PhysioSessionControl>();return;} if(startOnPlay)StartExperiment();}
 
     [ContextMenu("Start Experiment (Play mode)")]
 
@@ -231,6 +234,7 @@ public sealed class ExperimentGroupController : MonoBehaviour
 
         if(UsesInhale) {
 
+            waitingForInhaleSince=Time.realtimeSinceStartupAsDouble;
             phase=ExperimentPhase.WaitingForInhale;
 
             Debug.Log($"Group {runningGroup}: therapy ended; waiting for the next first inhalation.",this);
@@ -263,6 +267,16 @@ public sealed class ExperimentGroupController : MonoBehaviour
     [ContextMenu("Simulate First Inhalation (Play mode)")]
 
     public void NotifyInhalation() {Interlocked.Exchange(ref pendingInhalation,1);}
+
+    // Called on the main thread, using the estimated trough time of a confirmed rise.
+    public void NotifySensorInhalation(double onsetAppSeconds)
+    {
+        double age=Time.realtimeSinceStartupAsDouble-onsetAppSeconds;
+        if(phase==ExperimentPhase.WaitingForInhale && !applicationPaused && Time.timeScale>0 &&
+           onsetAppSeconds>=waitingForInhaleSince && age>=-.1 && age<=1.5)
+            NotifyInhalation();
+    }
+
 
     void Update()
 
@@ -354,6 +368,7 @@ public sealed class ExperimentGroupController : MonoBehaviour
         TransitionedAt=Time.realtimeSinceStartupAsDouble;TransitionFrame=Time.frameCount;
 
         phase=runningGroup==ExperimentGroup.A?ExperimentPhase.Questionnaire:ExperimentPhase.Transitioning;
+        BreathingAcquisition.Instance?.Mark("questionnaire_animation_started");
 
         Debug.Log($"Group {runningGroup}: questionnaire {(runningGroup==ExperimentGroup.A?"shown immediately":UsesInhale?"expanding from a circle for 3s":"fading in for 3s")}; background {(blur?"blurred":"clear")}.",this);
 

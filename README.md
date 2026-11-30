@@ -9,7 +9,19 @@ Unity project for the Serene Night experiment.
 3. Install Unity Editor **6000.5.10f1** through Unity Hub, plus the modules required for your target platform.
 4. In Unity Hub, choose Add project from disk and select the cloned repository folder.
 5. Allow Unity to download registry dependencies, import assets and rebuild Library.
-6. Open `Assets/Scenes/Serene_Night_Experiment.unity`.
+6. Open the relevant pretest scene from the table below and press **Play**. The experimenter chooses the scene in Unity.
+
+| Therapy | Open this scene under `Assets/Scenes` | Pretest / post-test |
+| --- | --- | ---: |
+| Mindfulness | `Serene_Night_MindfulnessPretest.unity` | 50 / 65 |
+| Exposure | `Serene_Night_ExposurePretest.unity` | 69 / 84 |
+| Music | `Serene_Night_MusicPretest.unity` | 29 / 44 |
+
+The common lab (`Serene_Night_PretestLab.unity`) displays a message asking participants to wait for the experimenter. To set A–F, open the corresponding therapy scene, select **Experiment Group Controller**, set **Group**, and save the scene before starting its pretest. The pretests load their corresponding therapy scenes when the participant starts the session.
+
+All six groups in `Serene_Night_Music.unity` use **Aethelgards Peace** by LullabiesByNature. The forest route reaches the turnaround halfway through the clip and returns when the clip finishes. [Music source and Pixabay Content License](https://pixabay.com/music/ambient-aethelgards-peace-2026-03-17t174159-503975/)
+
+The project includes the ProBuilder and Settings Manager tarballs under `Packages/LocalTarballs`. On Windows with no D: drive, Editor eye/respiration and exposure-task outputs go to the project's ignored `Responses` folder. Sensor-side scripts have their own setup and output options. D/E/F groups require an inhalation event to show the post-test in a normal session.
 
 Assets, Packages, ProjectSettings, NativePackages~ and ThirdParty~ are included. Library, personal settings, build output and local questionnaire results (Responses) are excluded.
 
@@ -49,9 +61,9 @@ The mindfulness route follows the selected clip's actual sample duration and DSP
 
 See [2026-11-09 scene, interaction, performance and audio updates](docs/2026-11-09-update.md) for details and experimental-variable changes. These changes have passed conditional C# compilation and data/audio checks; Android shader compilation, APK building and Quest Pro visual/performance validation remain pending.
 
-## Questionnaire, head tracking and physiological recording update
+## Earlier questionnaire, head tracking and physiological recording update
 
-The shared questionnaire now contains **17 single-choice items, all scored 1–7**, including revised endpoints for Q1, Q2 and C1. Only group E uses settling feedback; the existing audio, routes and A–F presentation rules are preserved.
+The shared questionnaire in the November 10 revision contained **17 single-choice items, all scored 1–7**, including revised endpoints for Q1, Q2 and C1. Only group E uses settling feedback; the existing audio, routes and A–F presentation rules are preserved.
 
 Quest Android builds enable native late latching; mindfulness playback marks the tracked head before rendering. Eye CSV formatting runs on the background writer. These changes target latency and main-thread work; device performance is not yet verified.
 

@@ -11,6 +11,7 @@ public enum ChoicesType { None, Single, Multiple, Slider }
 [System.Serializable]
 public class QuestionnaireQuestion
 {
+    [TextArea] public string instructionBefore;
     [TextArea(10, 14)] public string question;
     public ChoicesType choicesType;
     public List<string> choiceLabels; // Only for single & multiple.
@@ -27,6 +28,7 @@ public class QuestionnaireQuestion
 public class QuestionnaireContent : ScriptableObject
 {
     public bool showEvaluationNoticeAfterQuestionTwo;
+    [Min(1)] public int evaluationNoticeAfterQuestion=2;
     public List<QuestionnaireQuestion> questionnaireQuestions;
 }
 
